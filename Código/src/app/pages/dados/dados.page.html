@@ -1,0 +1,153 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="reload($event)">
+    <ion-refresher-content pullingText="Puxe para atualizar" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+  <div class="mm-container">
+    <header class="mm-header">
+      <div class="mm-header-text">
+        <h1>Dados Corporais</h1>
+        <p class="mm-subtitle">Acompanhe sua evolução biométrica</p>
+      </div>
+      <div class="mm-header-actions">
+        <button type="button" class="mm-icon-btn" (click)="toggleTheme()" [attr.aria-label]="themeService.isDark ? 'Tema claro' : 'Tema escuro'">
+          <ion-icon [name]="themeService.isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+        </button>
+        <button type="button" class="mm-icon-btn mm-avatar-btn" (click)="openPopover($event)" aria-label="Perfil">
+          {{ userInitials }}
+        </button>
+      </div>
+    </header>
+
+    <ion-popover #popover class="mm-popover">
+      <ng-template>
+        <div class="mm-popover-content">
+          <div class="mm-popover-user">
+            <div class="mm-popover-avatar">{{ userInitials }}</div>
+            <div>
+              <h4>{{ usuario.Nome }}</h4>
+              <p>{{ usuario.Email }}</p>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ion-popover>
+
+    <!-- Primary Actions -->
+    <div class="mm-btn-row">
+      <ion-button type="button" expand="block" class="mm-btn-primary" routerLink="/tabs/cad-dados">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Registrar Medidas
+      </ion-button>
+      <ion-button type="button" expand="block" class="mm-btn-secondary" routerLink="/tabs/listadados">
+        <ion-icon slot="start" name="list-outline"></ion-icon>
+        Histórico
+      </ion-button>
+    </div>
+
+    <!-- Horizontal Metric Chips -->
+    <div class="mm-chip-strip">
+      <button
+        type="button"
+        class="mm-chip"
+        *ngFor="let m of metrics"
+        [class.active]="selectedDados === m.id"
+        (click)="selectMetric(m.id)"
+      >
+        <ion-icon [name]="m.icon"></ion-icon>
+        {{ m.label }}
+      </button>
+    </div>
+
+    <!-- Analytics Card -->
+    <section class="mm-card analytics-card">
+      <div class="kpi-row">
+        <div>
+          <span class="kpi-label">{{ currentMetric.label }} atual</span>
+          <div class="kpi-value">
+            {{ latestDisplay }}
+            <small *ngIf="latestDisplay !== '--'">{{ currentMetric.unit }}</small>
+          </div>
+        </div>
+        <div class="kpi-meta">
+          <span class="mm-badge" *ngIf="deltaDisplay">{{ deltaDisplay }}</span>
+          <span class="kpi-count">{{ pointsCount }} {{ pointsCount === 1 ? 'registro' : 'registros' }}</span>
+        </div>
+      </div>
+
+      <!-- Period Presets -->
+      <div class="filter-bar">
+        <div class="mm-pill-group">
+          <button type="button" class="mm-pill-option" [class.active]="activePreset === '7d'" (click)="applyPreset('7d')">7D</button>
+          <button type="button" class="mm-pill-option" [class.active]="activePreset === '30d'" (click)="applyPreset('30d')">30D</button>
+          <button type="button" class="mm-pill-option" [class.active]="activePreset === '90d'" (click)="applyPreset('90d')">90D</button>
+          <button type="button" class="mm-pill-option" [class.active]="activePreset === 'all'" (click)="applyPreset('all')">Tudo</button>
+        </div>
+        <button type="button" class="mm-icon-btn" (click)="showCustomRange = !showCustomRange" aria-label="Período personalizado">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="custom-range mm-form" *ngIf="showCustomRange">
+        <div class="mm-form-grid-always">
+          <div class="mm-field">
+            <label class="mm-label">De</label>
+            <button type="button" class="mm-date-trigger" (click)="openDatePicker('start')">
+              <span class="mm-date-left">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span [class.mm-date-placeholder]="!dataInicial">
+                  {{ dataInicial ? formatDisplayDate(dataInicial) : 'Início' }}
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="mm-field">
+            <label class="mm-label">Até</label>
+            <button type="button" class="mm-date-trigger" (click)="openDatePicker('end')">
+              <span class="mm-date-left">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span [class.mm-date-placeholder]="!dataFinal">
+                  {{ dataFinal ? formatDisplayDate(dataFinal) : 'Fim' }}
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="mm-btn-row">
+          <ion-button class="mm-btn-primary mm-btn-sm" (click)="filtrarPorData()">Aplicar</ion-button>
+          <ion-button class="mm-btn-secondary mm-btn-sm" (click)="resetarLista()">Limpar</ion-button>
+        </div>
+      </div>
+
+      <div class="mm-chart-box" *ngIf="pointsCount > 0; else emptyChart">
+        <canvas #lineCanvas></canvas>
+      </div>
+
+      <ng-template #emptyChart>
+        <div class="mm-empty">
+          <ion-icon [name]="currentMetric.icon"></ion-icon>
+          <h3>Sem registros de {{ currentMetric.label }}</h3>
+          <p>Adicione uma nova medição para visualizar o gráfico de evolução.</p>
+        </div>
+      </ng-template>
+    </section>
+
+    <ion-modal class="mm-date-modal" [isOpen]="datePickerTarget !== null" (willDismiss)="closeDatePicker()">
+      <ng-template>
+        <div class="mm-date-sheet">
+          <div class="mm-date-sheet-header">
+            <h3>{{ datePickerTarget === 'start' ? 'Data inicial' : 'Data final' }}</h3>
+            <ion-button fill="clear" size="small" (click)="closeDatePicker()">Fechar</ion-button>
+          </div>
+          <ion-datetime
+            presentation="date"
+            locale="pt-BR"
+            [value]="tempDateValue"
+            [max]="todayIso"
+            (ionChange)="onDateSelected($event)"
+          ></ion-datetime>
+        </div>
+      </ng-template>
+    </ion-modal>
+  </div>
+</ion-content>

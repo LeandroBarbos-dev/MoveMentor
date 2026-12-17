@@ -1,0 +1,80 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="reload($event)">
+    <ion-refresher-content pullingText="Puxe para atualizar" refreshingSpinner="crescent"></ion-refresher-content>
+  </ion-refresher>
+  <div class="mm-container">
+    <header class="mm-header">
+      <div class="mm-header-text">
+        <h1>Fichas</h1>
+        <p class="mm-subtitle">Suas rotinas e divisões de treino</p>
+      </div>
+      <div class="mm-header-actions">
+        <button type="button" class="mm-icon-btn" (click)="themeService.toggle()" [attr.aria-label]="themeService.isDark ? 'Tema claro' : 'Tema escuro'">
+          <ion-icon [name]="themeService.isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+        </button>
+        <button type="button" class="mm-icon-btn mm-avatar-btn" (click)="openPopover($event)" aria-label="Perfil">
+          <ion-icon name="person-outline"></ion-icon>
+        </button>
+      </div>
+    </header>
+
+    <ion-popover #popover class="mm-popover">
+      <ng-template>
+        <div class="mm-popover-content">
+          <div class="mm-popover-user">
+            <div class="mm-popover-avatar">
+              <ion-icon name="person"></ion-icon>
+            </div>
+            <div>
+              <h4>{{ usuario.Nome }}</h4>
+              <p>{{ usuario.Email }}</p>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </ion-popover>
+
+    <ion-button type="button" expand="block" class="mm-btn-primary" routerLink="/tabs/ficha-add">
+      <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+      Nova Ficha
+    </ion-button>
+
+    <div class="mm-swipe-hint" *ngIf="fichas?.length">
+      <ion-icon name="swap-horizontal-outline"></ion-icon>
+      Arraste um item para a direita para excluir
+    </div>
+
+    <ion-list class="mm-list" *ngIf="fichas?.length; else emptyFichas">
+      <ion-item-sliding class="mm-slide-card" *ngFor="let ficha of fichas">
+        <ion-item-options side="start">
+          <ion-item-option color="danger" (click)="desativar(ficha)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+
+        <ion-item lines="none" [routerLink]="['/tabs/ficha-add/', ficha.IDFicha]">
+          <div class="mm-item-icon">
+            <ion-icon name="clipboard-outline"></ion-icon>
+          </div>
+          <div class="mm-item-body">
+            <span class="mm-item-title">{{ ficha.Nome }}</span>
+            <div class="mm-item-meta" *ngIf="ficha.Descricao">
+              <span>{{ ficha.Descricao }}</span>
+            </div>
+          </div>
+          <div class="mm-item-end">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-item>
+      </ion-item-sliding>
+    </ion-list>
+
+    <ng-template #emptyFichas>
+      <div class="mm-empty">
+        <ion-icon name="clipboard-outline"></ion-icon>
+        <h3>Nenhuma ficha criada</h3>
+        <p>Crie uma ficha para organizar seus exercícios favoritos.</p>
+      </div>
+    </ng-template>
+  </div>
+</ion-content>

@@ -1,0 +1,232 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <div class="mm-container">
+    <header class="mm-header">
+      <div class="mm-header-text">
+        <h1>{{ isEditMode ? 'Detalhes do Treino' : 'Novo Treino' }}</h1>
+        <p class="mm-subtitle">Escolha uma ficha ou adicione exercícios avulsos</p>
+      </div>
+      <div class="mm-header-actions">
+        <button type="button" class="mm-icon-btn" routerLink="/tabs/treinos" aria-label="Voltar">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </button>
+      </div>
+    </header>
+
+    <form class="mm-form" [formGroup]="formGroup" (ngSubmit)="salvar()">
+      <section class="mm-card mm-form">
+        <div class="mm-field">
+          <label class="mm-label">Descrição do treino <span class="mm-req">*</span></label>
+          <div class="mm-input-wrap">
+            <ion-icon name="document-text-outline"></ion-icon>
+            <ion-input type="text" formControlName="Descricao" placeholder="Ex.: Treino A - Peito e Tríceps"></ion-input>
+          </div>
+        </div>
+
+        <div class="mm-field">
+          <label class="mm-label">Selecionar ficha</label>
+          <div class="mm-chip-strip" *ngIf="fichas?.length; else noFichas">
+            <button
+              type="button"
+              class="mm-chip"
+              *ngFor="let ficha of fichas"
+              [class.active]="formGroup.value.IDFicha === ficha.IDFicha"
+              (click)="formGroup.patchValue({ IDFicha: ficha.IDFicha }); carregarExercicios(ficha.IDFicha)"
+            >
+              <ion-icon name="clipboard-outline"></ion-icon>
+              {{ ficha.Nome }}
+            </button>
+          </div>
+          <ng-template #noFichas>
+            <p class="mm-subtitle">Nenhuma ficha cadastrada ainda. Você pode adicionar exercícios avulsos abaixo.</p>
+          </ng-template>
+        </div>
+      </section>
+
+      <section class="mm-card">
+        <div class="mm-section-title">
+          <span>Checklist de Exercícios</span>
+          <ion-button *ngIf="!isEditMode" type="button" class="mm-btn-secondary mm-btn-sm" (click)="openModal()">
+            <ion-icon slot="start" name="add-outline"></ion-icon>
+            Adicionar
+          </ion-button>
+        </div>
+
+        <div class="mm-ex-list" *ngIf="exercicios?.length; else emptyEx">
+          <div class="mm-ex-row" *ngFor="let exercicio of exercicios">
+            <div class="mm-ex-info" (click)="openExercicioModal(exercicio)">
+              <span class="mm-ex-name">{{ exercicio.Nome }}</span>
+              <div class="mm-ex-metrics">
+                <span>{{ exercicio.Series }} séries</span>
+                <span>{{ exercicio.Repeticoes ? exercicio.Repeticoes + ' reps' : exercicio.Tempo }}</span>
+              </div>
+            </div>
+            <ion-checkbox
+              [disabled]="isEditMode"
+              (ionChange)="marcarComoFeito(exercicio, $event)"
+              [checked]="isSelectedTreino(exercicio)"
+            ></ion-checkbox>
+          </div>
+        </div>
+
+        <ng-template #emptyEx>
+          <div class="mm-empty">
+            <ion-icon name="fitness-outline"></ion-icon>
+            <h3>Nenhum exercício na lista</h3>
+            <p>Selecione uma ficha acima ou toque em "Adicionar".</p>
+          </div>
+        </ng-template>
+      </section>
+
+      <ion-button class="mm-btn-primary" type="submit" expand="block" [disabled]="!formGroup.valid">
+        Salvar Treino
+      </ion-button>
+    </form>
+
+    <!-- Modal: Lista de Exercícios -->
+    <ion-modal [isOpen]="isModalOpen" (willDismiss)="closeModal()" class="mm-modal">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Selecionar Exercícios</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="closeModal()">Concluir</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content>
+          <ion-searchbar [(ngModel)]="searchTerm" (ionInput)="filterExercicios()" placeholder="Buscar exercício por nome..."></ion-searchbar>
+          <div class="mm-chip-strip modal-chips" *ngIf="gruposMusculares.length > 1">
+            <button
+              type="button"
+              class="mm-chip"
+              *ngFor="let grupo of gruposMusculares"
+              [class.active]="selectedGrupo === grupo"
+              (click)="selectGrupo(grupo)"
+            >
+              {{ grupo }}
+            </button>
+          </div>
+          <div class="picker-list">
+            <label class="picker-item" *ngFor="let exercicio of filteredExercicios" [class.selected]="isSelected(exercicio)">
+              <ion-checkbox [checked]="isSelected(exercicio)" (ionChange)="toggleExercicio(exercicio, $event)"></ion-checkbox>
+              <div class="picker-text">
+                <strong>{{ exercicio.Nome }}</strong>
+                <span *ngIf="exercicio.GrupoMuscular">{{ exercicio.GrupoMuscular }} • {{ exercicio.Nivel || 'Geral' }}</span>
+                <span *ngIf="!exercicio.GrupoMuscular && exercicio.Descricao">{{ exercicio.Descricao }}</span>
+              </div>
+            </label>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+
+    <!-- Modal: Detalhes do Exercício -->
+    <ion-modal [isOpen]="isExercicioModalOpen" (willDismiss)="closeExercicioModal()" class="mm-modal">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>{{ selectedExercicio?.Nome }}</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="closeExercicioModal()">Fechar</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+          <div class="ex-detail">
+            <div class="ex-detail-head">
+              <h2>{{ selectedExercicio?.Nome }}</h2>
+              <button
+                type="button"
+                class="mm-icon-btn ex-report-btn"
+                (click)="closeExercicioModalAlerta(selectedExercicio?.IDExercicio || 0)"
+                aria-label="Reportar exercício"
+              >
+                <ion-icon name="alert-circle-outline"></ion-icon>
+              </button>
+            </div>
+
+            <div class="ex-info-block">
+              <span class="mm-label">Descrição</span>
+              <p>{{ selectedExercicio?.Descricao }}</p>
+            </div>
+
+            <div class="ex-info-block">
+              <span class="mm-label">Instruções</span>
+              <p>{{ selectedExercicio?.Instrucoes }}</p>
+            </div>
+
+            <ion-img *ngIf="selectedExercicio?.Imagem" class="ex-image" [src]="selectedExercicio?.Imagem"></ion-img>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+
+    <!-- Modal: Séries e Repetições -->
+    <ion-modal [isOpen]="isSubModalOpen" (willDismiss)="closeSubModal()" class="mm-modal">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Configurar Exercício</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="closeSubModal()">Fechar</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+          <form class="mm-form" [formGroup]="subFormGroup" (ngSubmit)="addTreino()">
+            <div class="mm-pill-group">
+              <button
+                type="button"
+                class="mm-pill-option"
+                [class.active]="tipoRepeticao === 'quantidade'"
+                (click)="tipoRepeticao = 'quantidade'; onTipoRepeticaoChange({ detail: { value: 'quantidade' } })"
+              >
+                Por Repetições
+              </button>
+              <button
+                type="button"
+                class="mm-pill-option"
+                [class.active]="tipoRepeticao === 'tempo'"
+                (click)="tipoRepeticao = 'tempo'; onTipoRepeticaoChange({ detail: { value: 'tempo' } })"
+              >
+                Por Tempo
+              </button>
+            </div>
+
+            <div class="mm-field">
+              <label class="mm-label">Séries <span class="mm-req">*</span></label>
+              <div class="mm-input-wrap">
+                <ion-input type="number" formControlName="series" placeholder="Ex.: 3"></ion-input>
+                <span class="mm-unit">séries</span>
+              </div>
+            </div>
+
+            <div class="mm-field" *ngIf="tipoRepeticao === 'quantidade'">
+              <label class="mm-label">Repetições <span class="mm-req">*</span></label>
+              <div class="mm-input-wrap">
+                <ion-input type="number" formControlName="repeticoes" placeholder="Ex.: 12"></ion-input>
+                <span class="mm-unit">reps</span>
+              </div>
+            </div>
+
+            <div class="mm-field" *ngIf="tipoRepeticao === 'tempo'">
+              <label class="mm-label">Duração <span class="mm-req">*</span></label>
+              <div class="mm-form-grid-always">
+                <div class="mm-input-wrap">
+                  <ion-input type="number" formControlName="minutos" placeholder="0" min="0" max="59"></ion-input>
+                  <span class="mm-unit">min</span>
+                </div>
+                <div class="mm-input-wrap">
+                  <ion-input type="number" formControlName="segundos" placeholder="30" min="0" max="59"></ion-input>
+                  <span class="mm-unit">seg</span>
+                </div>
+              </div>
+            </div>
+
+            <ion-button class="mm-btn-primary" expand="block" type="submit">Adicionar ao Treino</ion-button>
+          </form>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  </div>
+</ion-content>

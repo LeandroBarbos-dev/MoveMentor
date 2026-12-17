@@ -1,0 +1,73 @@
+.auth-shell {
+  min-height: 100%;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.auth-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--mm-primary);
+  color: var(--mm-primary-contrast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--mm-shadow-primary);
+
+  ion-icon {
+    font-size: 20px;
+  }
+}
+
+.brand-name {
+  font-family: var(--mm-font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--mm-text);
+
+  strong {
+    font-weight: 800;
+    color: var(--mm-primary);
+  }
+}
+
+.auth-hero {
+  h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 6px 0 0;
+    font-size: 0.88rem;
+    color: var(--mm-text-secondary);
+  }
+}
+
+.auth-card {
+  padding: 24px 20px;
+}
+
+.auth-actions {
+  margin-top: 6px;
+}

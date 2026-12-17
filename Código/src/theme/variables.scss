@@ -1,0 +1,118 @@
+// MoveMentor 2.0 Design System — Light & Dark Emerald Theme
+
+:root {
+  /* Brand Emerald Green */
+  --mm-primary: #16a34a;
+  --mm-primary-hover: #15803d;
+  --mm-primary-bright: #22c55e;
+  --mm-primary-soft: rgba(22, 163, 74, 0.11);
+  --mm-primary-glow: rgba(22, 163, 74, 0.22);
+  --mm-primary-contrast: #ffffff;
+
+  /* Semantic Status */
+  --mm-danger: #dc2626;
+  --mm-danger-soft: rgba(220, 38, 38, 0.1);
+  --mm-warning: #d97706;
+  --mm-warning-soft: rgba(217, 119, 6, 0.12);
+  --mm-info: #0284c7;
+  --mm-info-soft: rgba(2, 132, 199, 0.12);
+
+  /* Light Surfaces */
+  --mm-bg: #f4f7f5;
+  --mm-bg-mesh: radial-gradient(circle at 0% 0%, rgba(22, 163, 74, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+    #f4f7f5;
+  --mm-surface: #ffffff;
+  --mm-surface-elevated: #f8faf9;
+  --mm-surface-input: #f8faf9;
+  --mm-border: rgba(15, 23, 42, 0.08);
+  --mm-border-strong: rgba(15, 23, 42, 0.15);
+
+  /* Light Typography */
+  --mm-text: #0f172a;
+  --mm-text-secondary: #475569;
+  --mm-text-muted: #64748b;
+
+  /* Fonts */
+  --mm-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mm-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Elevation */
+  --mm-radius-sm: 10px;
+  --mm-radius-md: 14px;
+  --mm-radius-lg: 20px;
+  --mm-radius-xl: 24px;
+  --mm-radius-pill: 9999px;
+  --mm-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --mm-shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --mm-shadow-primary: 0 8px 20px rgba(22, 163, 74, 0.25);
+
+  /* Ionic Light Overrides */
+  --ion-font-family: var(--mm-font-body);
+  --ion-background-color: var(--mm-bg);
+  --ion-text-color: var(--mm-text);
+  --ion-color-primary: #16a34a;
+  --ion-color-primary-rgb: 22, 163, 74;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #15803d;
+  --ion-color-primary-tint: #22c55e;
+  --ion-color-danger: #dc2626;
+  --ion-color-danger-rgb: 220, 38, 38;
+  --ion-card-background: var(--mm-surface);
+  --ion-item-background: transparent;
+  --ion-toolbar-background: var(--mm-surface);
+  --ion-toolbar-color: var(--mm-text);
+  --ion-tab-bar-background: rgba(255, 255, 255, 0.92);
+  --ion-tab-bar-border-color: var(--mm-border);
+  --ion-tab-bar-color: var(--mm-text-muted);
+  --ion-tab-bar-color-selected: var(--mm-primary);
+}
+
+/* Dark Theme Overrides */
+html.ion-palette-dark {
+  --mm-primary: #22c55e;
+  --mm-primary-hover: #16a34a;
+  --mm-primary-bright: #4ade80;
+  --mm-primary-soft: rgba(34, 197, 94, 0.14);
+  --mm-primary-glow: rgba(34, 197, 94, 0.26);
+  --mm-primary-contrast: #052e16;
+
+  --mm-danger: #f87171;
+  --mm-danger-soft: rgba(248, 113, 113, 0.14);
+  --mm-warning: #fbbf24;
+  --mm-warning-soft: rgba(251, 191, 36, 0.14);
+  --mm-info: #38bdf8;
+  --mm-info-soft: rgba(56, 189, 248, 0.14);
+
+  --mm-bg: #0b0f0d;
+  --mm-bg-mesh: radial-gradient(circle at 0% 0%, rgba(34, 197, 94, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+    #0b0f0d;
+  --mm-surface: #131916;
+  --mm-surface-elevated: #19221d;
+  --mm-surface-input: #0f1411;
+  --mm-border: rgba(255, 255, 255, 0.08);
+  --mm-border-strong: rgba(255, 255, 255, 0.15);
+
+  --mm-text: #f1f5f3;
+  --mm-text-secondary: #94a39b;
+  --mm-text-muted: #64746c;
+
+  --mm-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --mm-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --mm-shadow-primary: 0 8px 22px rgba(34, 197, 94, 0.24);
+
+  --ion-background-color: var(--mm-bg);
+  --ion-text-color: var(--mm-text);
+  --ion-color-primary: #22c55e;
+  --ion-color-primary-rgb: 34, 197, 94;
+  --ion-color-primary-contrast: #052e16;
+  --ion-color-primary-contrast-rgb: 5, 46, 22;
+  --ion-toolbar-background: #131916;
+  --ion-toolbar-color: var(--mm-text);
+  --ion-tab-bar-background: rgba(19, 25, 22, 0.92);
+  --ion-tab-bar-border-color: var(--mm-border);
+  --ion-tab-bar-color: var(--mm-text-muted);
+  --ion-tab-bar-color-selected: var(--mm-primary);
+}

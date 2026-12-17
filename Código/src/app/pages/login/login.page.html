@@ -1,0 +1,57 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <div class="auth-shell">
+    <div class="auth-topbar">
+      <div class="brand-mark">
+        <span class="brand-dot"><ion-icon name="fitness"></ion-icon></span>
+        <span class="brand-name">Move<strong>Mentor</strong></span>
+      </div>
+      <button type="button" class="mm-icon-btn" (click)="toggleTheme()" [attr.aria-label]="themeService.isDark ? 'Tema claro' : 'Tema escuro'">
+        <ion-icon [name]="themeService.isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+      </button>
+    </div>
+
+    <div class="auth-hero">
+      <h1>Bem-vindo de volta</h1>
+      <p>Entre para acompanhar seus treinos, corridas e indicadores corporais.</p>
+    </div>
+
+    <form class="mm-card mm-form auth-card" [formGroup]="formGroup" (ngSubmit)="autenticar()">
+      <div class="mm-field">
+        <label class="mm-label">Email <span class="mm-req">*</span></label>
+        <div class="mm-input-wrap" [class.has-error]="formGroup.get('login')?.touched && formGroup.get('login')?.invalid">
+          <ion-icon name="mail-outline"></ion-icon>
+          <ion-input type="email" formControlName="login" placeholder="voce@exemplo.com" autocomplete="email"></ion-input>
+        </div>
+        <p class="mm-field-error" *ngIf="formGroup.get('login')?.touched && formGroup.get('login')?.invalid">
+          Informe um email válido.
+        </p>
+      </div>
+
+      <div class="mm-field">
+        <label class="mm-label">Senha <span class="mm-req">*</span></label>
+        <div class="mm-input-wrap" [class.has-error]="formGroup.get('senha')?.touched && formGroup.get('senha')?.invalid">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="senha"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+          ></ion-input>
+          <button type="button" class="mm-eye-btn" (click)="showPassword = !showPassword" aria-label="Mostrar senha">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <ion-button class="mm-btn-primary auth-submit" type="submit" expand="block" [disabled]="formGroup.invalid || isLoading">
+        <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+        <span *ngIf="!isLoading">Entrar na conta</span>
+      </ion-button>
+
+      <p class="auth-footer">
+        Ainda não tem conta?
+        <a routerLink="/cadastro">Criar conta grátis</a>
+      </p>
+    </form>
+  </div>
+</ion-content>

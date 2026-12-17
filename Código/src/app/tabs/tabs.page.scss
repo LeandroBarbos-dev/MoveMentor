@@ -1,0 +1,32 @@
+.mm-tab-bar {
+  --background: var(--ion-tab-bar-background);
+  --border: 1px solid var(--mm-border);
+  backdrop-filter: blur(18px);
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+ion-tab-button {
+  --color: var(--mm-text-muted);
+  --color-selected: var(--mm-primary);
+  --ripple-color: var(--mm-primary-soft);
+  border-radius: 14px;
+  margin: 0 2px;
+  min-width: 0;
+  transition: color 0.18s ease, background 0.18s ease;
+
+  ion-icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+
+  ion-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  &.tab-selected {
+    background: var(--mm-primary-soft);
+  }
+}

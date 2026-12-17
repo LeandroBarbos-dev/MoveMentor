@@ -1,0 +1,14 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & Build artifacts
+**/node_modules/
+**/www/
+**/dist/
+**/.angular/
+**/.gradle/
+**/build/
+**/local.properties

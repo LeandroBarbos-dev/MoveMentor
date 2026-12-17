@@ -1,0 +1,47 @@
+.modal-chips {
+  padding: 0 16px 10px;
+}
+
+.picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 16px 28px;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--mm-radius-md);
+  background: var(--mm-surface-input);
+  border: 1px solid var(--mm-border);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+
+  &.selected {
+    border-color: var(--mm-primary);
+    background: var(--mm-primary-soft);
+  }
+}
+
+.picker-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    font-size: 0.92rem;
+    color: var(--mm-text);
+  }
+
+  span {
+    font-size: 0.78rem;
+    color: var(--mm-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

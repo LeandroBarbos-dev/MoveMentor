@@ -1,0 +1,78 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <div class="mm-container">
+    <header class="mm-header">
+      <div class="mm-header-text">
+        <h1>{{ isEditMode ? 'Resumo da Corrida' : 'Nova Corrida' }}</h1>
+        <p class="mm-subtitle">{{ gpsStatus }}</p>
+      </div>
+      <div class="mm-header-actions">
+        <button *ngIf="!isEditMode" type="button" class="mm-icon-btn" (click)="centerOnCurrentLocation()" aria-label="Centralizar GPS">
+          <ion-icon name="locate-outline"></ion-icon>
+        </button>
+        <button type="button" class="mm-icon-btn" (click)="voltar()" aria-label="Voltar">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </button>
+      </div>
+    </header>
+
+    <form class="mm-form" [formGroup]="formGroup">
+      <section class="mm-card mm-form">
+        <div class="mm-field">
+          <label class="mm-label">Descrição <span class="mm-req">*</span></label>
+          <div class="mm-input-wrap">
+            <ion-icon name="flag-outline"></ion-icon>
+            <ion-input
+              [readonly]="isEditMode"
+              type="text"
+              formControlName="Descricao"
+              placeholder="Ex.: Corrida matinal no parque"
+            ></ion-input>
+          </div>
+        </div>
+
+        <!-- Leaflet Interactive Map -->
+        <div class="map-container">
+          <div id="corridaMap" class="leaflet-map"></div>
+          <span class="gps-pill" *ngIf="gpsAccuracy !== null">
+            <ion-icon name="navigate-outline"></ion-icon>
+            ±{{ gpsAccuracy }}m
+          </span>
+        </div>
+
+        <!-- Live Telemetry Grid -->
+        <div class="telemetry-grid">
+          <div class="stat-tile">
+            <span class="stat-label"><ion-icon name="speedometer-outline"></ion-icon> Distância</span>
+            <div class="stat-value">{{ formGroup.value.Distancia || '0.000' }} <small>km</small></div>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label"><ion-icon name="time-outline"></ion-icon> Tempo</span>
+            <div class="stat-value">{{ formGroup.value.Tempo || '00:00:00' }}</div>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label"><ion-icon name="flash-outline"></ion-icon> Pace</span>
+            <div class="stat-value">{{ paceDisplay }} <small>/km</small></div>
+          </div>
+
+          <div class="stat-tile">
+            <span class="stat-label"><ion-icon name="flame-outline"></ion-icon> Calorias</span>
+            <div class="stat-value">{{ calorias }} <small>kcal</small></div>
+          </div>
+        </div>
+      </section>
+
+      <ion-button
+        [class]="isTracking ? 'mm-btn-danger' : 'mm-btn-primary'"
+        type="button"
+        expand="block"
+        (click)="isEditMode ? voltar() : iniciar()"
+        [disabled]="!formGroup.valid || isSaving"
+      >
+        <ion-icon slot="start" [name]="isTracking ? 'stop-circle-outline' : (isFinished ? 'save-outline' : 'play-circle-outline')"></ion-icon>
+        {{ botao }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

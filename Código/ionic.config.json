@@ -1,0 +1,13 @@
+{
+  "name": "MoveMentor",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular",
+  "proxies": [
+    {
+      "path": "/api",
+      "proxyUrl": "http://localhost:8087/movementor"
+    }
+  ]
+}

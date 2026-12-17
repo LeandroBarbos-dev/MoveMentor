@@ -1,0 +1,57 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <div class="mm-container">
+    <header class="mm-header">
+      <div class="mm-header-text">
+        <h1>Reportar Exercício</h1>
+        <p class="mm-subtitle">Envie uma observação ou sugestão de melhoria</p>
+      </div>
+      <div class="mm-header-actions">
+        <button type="button" class="mm-icon-btn mm-avatar-btn" (click)="openPopover($event)" aria-label="Perfil">
+          <ion-icon name="person-outline"></ion-icon>
+        </button>
+      </div>
+    </header>
+
+    <ion-popover #popover class="mm-popover">
+      <ng-template>
+        <div class="mm-popover-content">
+          <div class="mm-popover-user">
+            <div class="mm-popover-avatar">
+              <ion-icon name="person"></ion-icon>
+            </div>
+            <div>
+              <h4>{{ usuario.Nome }}</h4>
+              <p>{{ usuario.Email }}</p>
+            </div>
+          </div>
+          <div class="mm-btn-row">
+            <ion-button class="mm-btn-primary mm-btn-sm" (click)="editarUsuario()">Editar</ion-button>
+            <ion-button class="mm-btn-danger mm-btn-sm" (click)="sair()">Sair</ion-button>
+          </div>
+        </div>
+      </ng-template>
+    </ion-popover>
+
+    <form class="mm-card mm-form" [formGroup]="formGroup">
+      <div class="mm-field">
+        <label class="mm-label">Comentário <span class="mm-req">*</span></label>
+        <div class="mm-input-wrap mm-textarea-wrap">
+          <ion-textarea
+            rows="6"
+            placeholder="Descreva o problema ou sugestão sobre este exercício..."
+            formControlName="comentario"
+          ></ion-textarea>
+        </div>
+      </div>
+
+      <div class="mm-btn-row">
+        <ion-button class="mm-btn-secondary" type="button" expand="block" (click)="voltar()">
+          Cancelar
+        </ion-button>
+        <ion-button class="mm-btn-primary" type="button" expand="block" (click)="salvar()" [disabled]="!formGroup.valid">
+          Enviar
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

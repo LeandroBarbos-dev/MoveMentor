@@ -1,0 +1,122 @@
+<ion-content class="mm-page" [fullscreen]="true">
+  <div class="auth-shell">
+    <div class="auth-topbar">
+      <div class="brand-mark">
+        <span class="brand-dot"><ion-icon name="fitness"></ion-icon></span>
+        <span class="brand-name">Move<strong>Mentor</strong></span>
+      </div>
+      <button type="button" class="mm-icon-btn" (click)="toggleTheme()" [attr.aria-label]="themeService.isDark ? 'Tema claro' : 'Tema escuro'">
+        <ion-icon [name]="themeService.isDark ? 'sunny-outline' : 'moon-outline'"></ion-icon>
+      </button>
+    </div>
+
+    <div class="auth-hero">
+      <h1>{{ isEditMode ? 'Editar Perfil' : 'Criar conta' }}</h1>
+      <p>{{ isEditMode ? 'Atualize suas informações pessoais.' : 'Comece a acompanhar sua rotina de treinos e saúde.' }}</p>
+    </div>
+
+    <form class="mm-card mm-form auth-card" [formGroup]="formGroup" (ngSubmit)="autenticar()">
+      <div class="mm-field">
+        <label class="mm-label">Nome completo <span class="mm-req">*</span></label>
+        <div class="mm-input-wrap" [class.has-error]="formGroup.get('nome')?.touched && formGroup.get('nome')?.invalid">
+          <ion-icon name="person-outline"></ion-icon>
+          <ion-input type="text" formControlName="nome" placeholder="Seu nome"></ion-input>
+        </div>
+      </div>
+
+      <div class="mm-field">
+        <label class="mm-label">Email <span class="mm-req">*</span></label>
+        <div class="mm-input-wrap" [class.has-error]="formGroup.get('login')?.touched && formGroup.get('login')?.invalid">
+          <ion-icon name="mail-outline"></ion-icon>
+          <ion-input type="email" formControlName="login" placeholder="voce@exemplo.com"></ion-input>
+        </div>
+      </div>
+
+      <div class="mm-form-grid">
+        <div class="mm-field">
+          <label class="mm-label">Senha <span class="mm-req">*</span></label>
+          <div class="mm-input-wrap">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input [type]="showPassword ? 'text' : 'password'" formControlName="senha" placeholder="Crie uma senha"></ion-input>
+            <button type="button" class="mm-eye-btn" (click)="showPassword = !showPassword" aria-label="Mostrar senha">
+              <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="mm-field">
+          <label class="mm-label">Confirmar senha <span class="mm-req">*</span></label>
+          <div
+            class="mm-input-wrap"
+            [class.has-error]="formGroup.get('senhaConfirme')?.touched && formGroup.value.senha !== formGroup.value.senhaConfirme"
+          >
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <ion-input [type]="showPassword ? 'text' : 'password'" formControlName="senhaConfirme" placeholder="Repita a senha"></ion-input>
+          </div>
+          <p
+            class="mm-field-error"
+            *ngIf="formGroup.get('senhaConfirme')?.touched && formGroup.value.senha !== formGroup.value.senhaConfirme"
+          >
+            As senhas não conferem.
+          </p>
+        </div>
+      </div>
+
+      <div class="mm-field">
+        <label class="mm-label">Data de nascimento <span class="mm-req">*</span></label>
+        <button type="button" class="mm-date-trigger" (click)="isDateModalOpen = true">
+          <span class="mm-date-left">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <span [class.mm-date-placeholder]="!formGroup.value.data">
+              {{ formGroup.value.data ? formatDisplayDate(formGroup.value.data) : 'Selecione sua data de nascimento' }}
+            </span>
+          </span>
+          <ion-icon class="mm-date-chevron" name="chevron-down-outline"></ion-icon>
+        </button>
+      </div>
+
+      <ion-modal class="mm-date-modal" [isOpen]="isDateModalOpen" (willDismiss)="isDateModalOpen = false">
+        <ng-template>
+          <div class="mm-date-sheet">
+            <div class="mm-date-sheet-header">
+              <h3>Data de nascimento</h3>
+              <ion-button fill="clear" size="small" (click)="isDateModalOpen = false">Confirmar</ion-button>
+            </div>
+            <ion-datetime
+              presentation="date"
+              [preferWheel]="true"
+              locale="pt-BR"
+              [value]="formGroup.value.data || '2000-01-01'"
+              [max]="todayIso"
+              (ionChange)="onBirthDateChange($event)"
+            ></ion-datetime>
+          </div>
+        </ng-template>
+      </ion-modal>
+
+      <div class="mm-field">
+        <label class="mm-label">Gênero <span class="mm-req">*</span></label>
+        <div class="mm-pill-group">
+          <button
+            type="button"
+            class="mm-pill-option"
+            *ngFor="let g of generos"
+            [class.active]="formGroup.value.genero === g"
+            (click)="selectGenero(g)"
+          >
+            {{ g }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mm-btn-row auth-actions">
+        <ion-button class="mm-btn-secondary" type="button" expand="block" (click)="goBack()">
+          Cancelar
+        </ion-button>
+        <ion-button class="mm-btn-primary" type="submit" expand="block" [disabled]="!formGroup.valid">
+          {{ isEditMode ? 'Salvar' : 'Cadastrar' }}
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>
