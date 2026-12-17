@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl:'http:200.128.151.43//:8087'
+  apiUrl: 'https://movementor-3lup.onrender.com',
 };
