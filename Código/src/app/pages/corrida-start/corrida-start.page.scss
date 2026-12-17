@@ -14,6 +14,10 @@
   z-index: 1;
 }
 
+:host-context(html.ion-palette-dark) ::ng-deep .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
 .gps-pill {
   position: absolute;
   top: 10px;

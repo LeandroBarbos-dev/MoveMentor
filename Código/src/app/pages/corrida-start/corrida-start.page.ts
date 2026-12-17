@@ -190,15 +190,11 @@ export class CorridaStartPage implements OnInit, OnDestroy {
 
   private updateMapTheme(): void {
     if (!this.map) return;
-    if (this.tileLayer) {
-      this.map.removeLayer(this.tileLayer);
+    if (!this.tileLayer) {
+      this.tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+      }).addTo(this.map);
     }
-
-    const url = this.themeService.isDark
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
-
-    this.tileLayer = L.tileLayer(url, { maxZoom: 19 }).addTo(this.map);
     if (this.routeLine) {
       this.routeLine.setStyle({ color: this.themeService.isDark ? '#22c55e' : '#16a34a' });
     }
